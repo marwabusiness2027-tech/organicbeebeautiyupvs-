@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organic Bee Beauty | العناية الطبيعية بالشعر والبشرة والجسم</title>
+<meta name="description" content="متجر Organic Bee Beauty: منتجات العناية بالشعر والبشرة والجسم بالجنيه المصري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#6e2f3a;--forest2:#873f4c;--gold:#d9a441;--gold2:#946a1c;--ivory:#fff9f4;--cream:#fbeee9;--blush:#f2cfc6;--ink:#4a1d26}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,Cairo,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:rgba(251,248,241,.96);backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(110,47,58,.08)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:800;font-size:19px;direction:ltr;white-space:nowrap}.logo b{color:var(--gold2)}
+nav.main{display:flex;gap:18px;margin-inline:auto}
+nav.main a{font-size:14px;font-weight:600}nav.main a:hover,nav.main a.on{color:var(--gold2)}
+.icons{display:flex;gap:4px;margin-inline-start:auto}
+.ib{position:relative;padding:8px 10px;border-radius:99px;font-size:18px}.ib:hover{background:var(--cream)}
+.badge{position:absolute;top:-2px;inset-inline-end:-2px;background:var(--gold);font-size:11px;font-weight:700;border-radius:99px;min-width:19px;height:19px;display:grid;place-items:center}
+#burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;transition:.2s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.b1{background:var(--forest);color:var(--ivory)}.b1:hover:not(:disabled){background:var(--forest2)}
+.b2{background:var(--gold);color:var(--ink)}.b2:hover:not(:disabled){background:var(--gold2);color:#fff}
+.b3{border:1px solid rgba(110,47,58,.3)}.b3:hover:not(:disabled){background:var(--forest);color:var(--ivory)}
+.wa{background:#25D366;color:#fff}
+.hero{background:linear-gradient(135deg,var(--cream),var(--ivory) 55%,var(--blush))}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-block:64px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.25;font-weight:800;color:var(--forest);margin-bottom:14px}
+.hero p{max-width:520px;margin-bottom:24px;color:rgba(74,29,38,.8)}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.collage a{background:#fff;border-radius:24px;padding:8px;box-shadow:0 8px 30px rgba(110,47,58,.08)}
+.collage a:nth-child(odd){margin-top:28px}
+.collage a{display:block;aspect-ratio:4/5;position:relative;overflow:hidden}.collage img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+h2.t{font-size:28px;font-weight:800;color:var(--forest);margin-bottom:20px}
+section.s{padding-block:48px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:#fff;border-radius:24px;padding:22px 12px;text-align:center;box-shadow:0 8px 30px rgba(110,47,58,.08);transition:.2s}
+.cat:hover{background:var(--forest);color:var(--ivory);transform:translateY(-3px)}
+.cat .em{font-size:30px}.cat b{display:block}.cat small{color:var(--gold2);direction:ltr;display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(110,47,58,.08);display:flex;flex-direction:column}
+.card .im{background:var(--ivory);aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer}
+.card .im img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+.ph{display:grid;place-items:center;gap:4px;width:100%;height:100%;background:rgba(251,238,233,.7);color:rgba(110,47,58,.5);font-size:12px;text-align:center}
+.card .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px;line-height:1.4}.card .d{font-size:12px;color:rgba(74,29,38,.7)}
+.price{margin-top:auto;font-weight:800;font-size:18px}.price s{font-size:12px;font-weight:400;opacity:.5;margin-inline-start:6px}
+.price.na{font-size:13px;font-weight:400;opacity:.65}
+.acts{display:flex;gap:8px;margin-top:6px}.acts .btn{padding:9px 12px;font-size:13px}.acts .btn:first-child{flex:1}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.in{border:1px solid rgba(110,47,58,.2);background:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;width:100%}
+.in:focus{border-color:var(--gold);outline:0}
+.tools .in{width:auto;flex:1;min-width:150px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:var(--cream);border-radius:99px;padding:6px 16px;font-size:14px;font-weight:600}.chip.on{background:var(--forest);color:var(--ivory)}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.th2{width:72px;height:72px;border:2px solid transparent;border-radius:14px;background:#fff;padding:3px;box-shadow:0 4px 14px rgba(110,47,58,.10)}.th2.on{border-color:var(--gold)}.th2 img{width:100%;height:100%;object-fit:contain}
+.banner{display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;padding:14px;margin-bottom:20px;box-shadow:0 8px 30px rgba(110,47,58,.08)}
+.banner .imgbox{width:260px;height:160px;flex:none}.banner img{width:100%;height:100%;object-fit:contain}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pd .big{background:#fff;border-radius:24px;aspect-ratio:1;padding:16px;box-shadow:0 8px 30px rgba(110,47,58,.08)}
+.pd .big img{width:100%;height:100%;object-fit:contain}
+.pd h1{font-size:30px;font-weight:800}.pd .en{color:var(--gold2);direction:ltr;text-align:right;font-size:14px}
+.pd .pr{font-size:30px;font-weight:800;margin:10px 0}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.opt{border:1px solid rgba(110,47,58,.3);border-radius:99px;padding:6px 18px;font-weight:600;font-size:14px}.opt.on{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+.qty{display:inline-flex;align-items:center;border:1px solid rgba(110,47,58,.3);border-radius:99px}
+.qty button{padding:8px 14px;font-size:18px}.qty span{min-width:28px;text-align:center;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.crumbs{font-size:14px;opacity:.7;margin-bottom:18px}
+.lay{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.line{display:flex;gap:14px;background:#fff;border-radius:24px;padding:12px;margin-bottom:12px;box-shadow:0 8px 30px rgba(110,47,58,.08)}
+.line .th{width:84px;height:84px;flex:none;background:var(--ivory);border-radius:12px;padding:4px}.line .th img{width:100%;height:100%;object-fit:contain}
+.line .inf{flex:1;display:flex;flex-direction:column;gap:6px}
+.box{background:#fff;border-radius:24px;padding:20px;box-shadow:0 8px 30px rgba(110,47,58,.08)}
+.sum div{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.sum .tot{font-size:18px;font-weight:800;border-top:1px solid rgba(110,47,58,.12);padding-top:10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form .w{grid-column:1/-1}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.err{color:#b00020;font-size:12px;margin-top:3px}
+.note{background:var(--cream);border-radius:12px;padding:12px;font-size:14px}
+.empty{text-align:center;padding:48px 16px;background:rgba(251,238,233,.7);border-radius:24px}
+.static{max-width:760px}.static .box{white-space:pre-line;line-height:2}
+footer{background:var(--forest);color:var(--ivory);margin-top:56px;padding:36px 0 18px}
+footer .g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px}
+footer h4{color:var(--gold);margin-bottom:8px}footer a{display:block;opacity:.85;margin:4px 0}
+footer .c{text-align:center;font-size:12px;opacity:.6;margin-top:22px}
+#wa{position:fixed;bottom:20px;inset-inline-start:20px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:none;place-items:center;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:40}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--forest);color:var(--ivory);padding:10px 22px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toast.on{opacity:1}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:70;padding:16px}.lb img{max-width:100%;max-height:100%;background:#fff;border-radius:14px;object-fit:contain}
+.cfg{background:#fff7d6;border-bottom:1px solid var(--gold);text-align:center;font-size:13px;padding:6px}
+@media(max-width:900px){.bar{gap:4px}.logo{font-size:15px}.ib{padding:6px 7px}.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.hero .wrap,.pd,.lay{grid-template-columns:1fr}.hero .wrap{padding-block:36px}footer .g{grid-template-columns:1fr}.banner{flex-direction:column}
+ nav.main{display:none;position:absolute;top:64px;inset-inline:0;background:var(--ivory);flex-direction:column;padding:12px 16px 18px;gap:12px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.main.open{display:flex}#burger{display:block}.form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cfg" id="cfgbar" hidden>رقم واتساب غير مضبوط: افتحي الملف وعدّلي <b dir="ltr">WHATSAPP_NUMBER</b> في أول السكربت ليعمل إرسال الطلبات.</div>
+<header>
+  <div class="wrap bar">
+    <button id="burger" class="ib" aria-label="القائمة" aria-expanded="false">☰</button>
+    <a href="#/" class="logo">🐝 Organic Bee <b>Beauty</b></a>
+    <nav class="main" id="nav" aria-label="التنقل الرئيسي">
+      <a href="#/" data-r="home">الرئيسية</a>
+      <a href="#/products?cat=hair">منتجات الشعر</a>
+      <a href="#/products?cat=skin">منتجات البشرة</a>
+      <a href="#/products?cat=body">منتجات الجسم</a>
+      <a href="#/products" data-r="products">جميع المنتجات</a>
+      <a href="#/products?sale=1">العروض</a>
+      <a href="#/page/about">من نحن</a>
+      <a href="#/page/contact">اتصل بنا</a>
+    </nav>
+    <div class="icons">
+      <button class="ib" id="sbtn" aria-label="بحث">🔍</button>
+      <a class="ib" href="#/page/track" aria-label="حسابي">👤</a>
+      <a class="ib" href="#/cart" aria-label="سلة التسوق">🛍<span class="badge" id="cnt" hidden>0</span></a>
+    </div>
+  </div>
+  <div class="wrap" id="sbox" hidden style="padding-bottom:10px"><input class="in" id="sin" placeholder="ابحثي باسم المنتج…" aria-label="بحث"></div>
+</header>
+<main id="app" class="wrap" style="min-height:60vh;max-width:none;padding:0"></main>
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><h4>🐝 Organic Bee Beauty</h4>عناية طبيعية بالشعر والبشرة والجسم.</div>
+      <div><h4>المعلومات</h4><a href="#/page/about">من نحن</a><a href="#/page/contact">اتصل بنا</a><a href="#/page/privacy">سياسة الخصوصية</a><a href="#/page/returns">سياسة الاستبدال والاسترجاع</a></div>
+      <div><h4>تسوقي</h4><a href="#/products?cat=hair">منتجات الشعر</a><a href="#/products?cat=skin">منتجات البشرة</a><a href="#/products?cat=body">منتجات الجسم</a></div>
+    </div>
+    <p class="c">© <span id="yr"></span> Organic Bee Beauty. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+<a id="wa" target="_blank" rel="noopener" aria-label="تواصلي عبر واتساب">💬</a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ======================= إعدادات المتجر (عدّليها هنا) ======================= */
+const WHATSAPP_NUMBER = "";   // مثال: "01xxxxxxxxx" — لا يوجد رقم افتراضي
+const SHIPPING_FEE = null;    // مثال: 50 — اتركيه null لتحديد الشحن عند تأكيد الطلب
+const IMG = "images/products/"; // مجلد الصور بجانب هذا الملف
+const POLICIES = {
+  about: "Organic Bee Beauty علامة متخصصة في منتجات العناية بالشعر والبشرة والجسم، نقدّم منتجات مستوحاة من الطبيعة لروتين جمالك اليومي.",
+  privacy: "نحترم خصوصيتك. نستخدم اسمك ورقم هاتفك وعنوانك فقط لمعالجة طلبك وتوصيله والتواصل معك بشأنه، ولا نبيع بياناتك.",
+  returns: "للاستبدال أو الاسترجاع تواصلي معنا عبر واتساب مع رقم الطلب وسنوضح لك الخطوات المتاحة حسب حالة المنتج."
+};
+/* ========================= الكتالوج والأسعار (كما وردت) ===================== */
+const CATS = [
+  {id:"hair",name:"العناية بالشعر",en:"Hair Care",em:"✨"},
+  {id:"skin",name:"العناية بالبشرة",en:"Skin Care",em:"🌸"},
+  {id:"body",name:"العناية بالجسم",en:"Body Care",em:"💧"},
+  {id:"collections",name:"مجموعات العناية",en:"Special Collections",em:"🎁"}
+];
+const P = [
+ {id:"argan",cat:"hair",n:"شامبو الأرجان والعسل",en:"Argan Oil & Honey Shampoo",d:"شامبو بالأرجان والعسل للعناية بالشعر.",size:"500 مل",price:250,imgs:["11.webp","2.webp"]},
+ {id:"shea",cat:"hair",n:"شامبو الشيا والعسل",en:"Shea Butter & Honey Shampoo",d:"ترطيب وتغذية وعناية بالشعر الجاف والعادي.",size:"250 مل",price:200,imgs:["16.webp","6.webp","2.webp"]},
+ {id:"dandruff",cat:"hair",n:"شامبو ضد القشرة",en:"Dandruff Relief Shampoo",d:"شامبو ضد القشرة بانتعاش المنثول.",size:"250 مل",price:200,imgs:["8.webp","2.webp"]},
+ {id:"cond",cat:"hair",n:"البلسم",en:"Repairing Conditioner",d:"بلسم بزبدة الشيا واللانولين.",size:"250 مل",ing:"زبدة الشيا، اللانولين (كما هو مكتوب على العبوة)",price:200,imgs:["7.webp","2.webp"]},
+ {id:"mask",cat:"hair",n:"حمام كريم / ماسك الشعر",en:"Hair Mask – Shea Butter & Coconut Oil",d:"ماسك بزبدة الشيا وزيت جوز الهند.",size:"500 جم",ing:"زبدة الشيا، زيت جوز الهند (كما هو مكتوب على العبوة)",price:375,imgs:["9.webp"]},
+ {id:"oils",cat:"hair",n:"سيرم الزيوت",en:"Hair Oils Serum",price:375},
+ {id:"hyal",cat:"skin",n:"سيرم الهيالورونيك الصغير",en:"Hyaluronic Acid Serum",d:"سيرم لترطيب البشرة.",size:"عبوة صغيرة",price:250,imgs:["4.webp","15.webp"]},
+ {id:"niac",cat:"skin",n:"سيرم النياسيناميد",en:"Niacinamide Serum",d:"لتوحيد مظهر البشرة والترطيب.",price:250,imgs:["13.webp","15.webp"]},
+ {id:"ret",cat:"skin",n:"سيرم الريتينول",en:"Retinol Serum",d:"للعناية بمظهر الخطوط وتجديد مظهر البشرة.",size:"30 مل",price:350,imgs:["12.webp","15.webp"]},
+ {id:"soap1",cat:"skin",n:"صابون التفتيح والكولاجين",price:125,imgs:["1.webp","5.webp"]},
+ {id:"sidr",cat:"skin",n:"صابون السدر",price:100,imgs:["1.webp","5.webp"]},
+ {id:"soap2",cat:"skin",n:"باقي أنواع الصابون",d:"متوفر بأنواع: عسل، فحم، شاي أخضر.",price:85,variants:["عسل","فحم","شاي أخضر"],imgs:["1.webp","5.webp"]}, /* أضيفي أسماء الأنواع هنا لاحقًا */
+ {id:"wash",cat:"skin",n:"غسول البشرة",en:"Deep Cleansing Foam Wash",d:"غسول فوم بالعرقسوس.",size:"200 مل",price:175,imgs:["3.webp"]},
+ {id:"maskc",cat:"skin",n:"كريم الماسك – العبوة الصغيرة",size:"عبوة صغيرة",price:200},
+ {id:"gel",cat:"body",n:"الشاور جيل",price:150},
+ {id:"voil",cat:"body",n:"زيت السم",price:200},
+ {id:"vcream",cat:"body",n:"كريم السم",price:350},
+ {id:"roll",cat:"body",n:"رول أون",en:"Roll-On",d:"متوفر للرجال والحريم.",price:null,variants:["حريمي","رجالي"],size:"50 مل",imgs:["10.webp"]} /* السعر يضاف لاحقًا */
+];
+P.forEach(p=>{if(p.imgs)p.img=p.imgs[0]});
+const BANN={hair:["14.webp","مجموعة الشامبوهات الثلاثة","مجموعة الشامبوهات الثلاثة: الأرجان والعسل، الشيا والعسل، وضد القشرة."],skin:["15.webp","مجموعة السيرومات الثلاثة","مجموعة السيرومات الثلاثة: الهيالورونيك والريتينول والنياسيناميد."]};
+/* ============================================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const money=n=>Number(n).toLocaleString("ar-EG",{maximumFractionDigits:2})+" جنيه";
+const imgTag=(p,cls="")=>p.img?`<img src="${IMG}${p.img}" alt="${p.n}" loading="lazy" class="${cls}" onerror="this.outerHTML='<div class=ph role=img aria-label=&quot;${p.n}&quot;>🌿<span>الصورة قريبًا</span></div>'">`:`<div class="ph" role="img" aria-label="${p.n}">🌿<span>الصورة قريبًا</span></div>`;
+const byId=id=>P.find(p=>p.id===id);
+const hasV=p=>Array.isArray(p.variants)&&p.variants.length>0;
+const needsV=p=>Array.isArray(p.variants)&&p.variants.length>0;
+
+/* السلة محفوظة في المتصفح */
+let cart=[];try{cart=JSON.parse(localStorage.getItem("obb_cart")||"[]").filter(i=>byId(i.id))}catch{}
+const save=()=>{try{localStorage.setItem("obb_cart",JSON.stringify(cart))}catch{}badge()};
+const badge=()=>{const n=cart.reduce((s,i)=>s+i.q,0),b=$("#cnt");b.hidden=!n;b.textContent=n};
+const key=i=>i.id+"|"+(i.v||"");
+function add(id,v,q=1){const i=cart.find(x=>x.id===id&&(x.v||"")===(v||""));i?i.q=Math.min(99,i.q+q):cart.push({id,v:v||null,q});save();toast("تمت الإضافة إلى السلة")}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
+const totals=()=>{const sub=cart.reduce((s,i)=>s+byId(i.id).price*i.q,0);return{sub,ship:SHIPPING_FEE,total:sub+(SHIPPING_FEE||0)}};
+const waLink=t=>{let n=WHATSAPP_NUMBER.replace(/\D/g,"");if(!n)return null;if(n.startsWith("00"))n=n.slice(2);else if(n.startsWith("0"))n="20"+n.slice(1);return"https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")};
+
+function card(p){
+  const buy=p.price==null?`<button class="btn b3" disabled>السعر قريبًا</button>`:hasV(p)?`<a class="btn b1" href="#/p/${p.id}">اختاري النوع</a>`:`<button class="btn b1" data-add="${p.id}">أضيفي للسلة</button>`;
+  return `<article class="card"><a class="im" href="#/p/${p.id}" aria-label="${p.n}">${imgTag(p)}</a><div class="bd"><h3><a href="#/p/${p.id}">${p.n}</a></h3>${p.d?`<p class="d">${p.d}</p>`:""}<div class="price ${p.price==null?"na":""}">${p.price==null?"السعر يضاف لاحقًا":money(p.price)}</div><div class="acts">${buy}<a class="btn b3" href="#/p/${p.id}">التفاصيل</a></div></div></article>`;
+}
+
+const views={
+ home(){
+  const feat=P.filter(p=>p.img&&p.price!=null);
+  return `<section class="hero"><div class="wrap"><div><h1>جمالك يبدأ من العناية الطبيعية</h1><p>اكتشفي مجموعة Organic Bee Beauty للعناية بالشعر والبشرة والجسم، واختاري المنتجات المناسبة لروتين جمالك اليومي.</p><a class="btn b2" style="padding:13px 32px;font-size:16px" href="#/products">تسوقي الآن</a></div>
+   <div class="collage">${feat.slice(0,3).map(p=>`<a href="#/p/${p.id}">${imgTag(p)}</a>`).join("")}</div></div></section>
+  <div class="wrap"><section class="s"><h2 class="t">تسوقي حسب القسم</h2><div class="cats">${CATS.map(c=>`<a class="cat" href="#/products?cat=${c.id}"><div class="em">${c.em}</div><b>${c.name}</b><small>${c.en}</small></a>`).join("")}</div></section>
+  <section class="s" style="padding-top:0"><h2 class="t">المنتجات الأكثر طلبًا</h2><div class="grid">${P.filter(p=>p.price!=null).sort((a,b)=>!!b.img-!!a.img).slice(0,8).map(card).join("")}</div><p style="text-align:center;margin-top:24px"><a class="btn b3" href="#/products">عرض جميع المنتجات</a></p></section></div>
+  <section style="background:rgba(251,238,233,.7);padding:48px 0"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center" id="coll"><div style="background:#fff;border-radius:24px;padding:16px;height:300px"><img src="${IMG}14.webp" alt="مجموعة الشامبوهات الثلاثة" style="width:100%;height:100%;object-fit:contain" onerror="this.outerHTML='<div class=ph>🌿<span>الصورة قريبًا</span></div>'"></div><div><h2 class="t">مجموعة منتجات الشعر</h2><p style="margin-bottom:20px">شامبو الأرجان والعسل، شامبو الشيا والعسل، وشامبو ضد القشرة. أكملي الروتين بالبلسم وماسك الشعر.</p><a class="btn b1" href="#/products?cat=hair">تسوقي منتجات الشعر</a></div></div></section>`;
+ },
+ products(q){
+  const cat=q.get("cat")||"",s=q.get("q")||"",sort=q.get("sort")||"",sale=q.get("sale")==="1";
+  let l=P.filter(p=>(!cat||p.cat===cat)&&(!s||(p.n+" "+(p.en||"")).toLowerCase().includes(s.toLowerCase())));
+  if(sale)l=[];
+  if(sort==="a")l.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
+  if(sort==="d")l.sort((a,b)=>(b.price??-1)-(a.price??-1));
+  const title=sale?"العروض":cat?CATS.find(c=>c.id===cat).name:"جميع المنتجات";
+  const lnk=c=>`#/products${c?"?cat="+c:""}`;
+  const empty=sale?"لا توجد عروض حاليًا.":cat==="collections"&&!s?"المجموعات قريبًا.":"لا توجد منتجات مطابقة.";
+  return `<div class="wrap" style="padding-block:36px"><h1 class="t" style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">${title}</h1>
+  ${BANN[cat]?`<div class="banner"><div class="imgbox"><img src="${IMG}${BANN[cat][0]}" alt="${BANN[cat][1]}" onerror="this.outerHTML='<div class=ph>🌿<span>الصورة قريبًا</span></div>'"></div><p>${BANN[cat][2]}</p></div>`:""}
+  <div class="tools"><input class="in" id="fq" placeholder="ابحثي باسم المنتج" value="${s.replace(/"/g,"&quot;")}" aria-label="بحث"><select class="in" id="fs" style="max-width:260px" aria-label="الترتيب"><option value="">الترتيب الافتراضي</option><option value="a" ${sort==="a"?"selected":""}>السعر: من الأقل للأعلى</option><option value="d" ${sort==="d"?"selected":""}>السعر: من الأعلى للأقل</option></select></div>
+  <div class="chips"><a class="chip ${!cat?"on":""}" href="${lnk("")}">الكل</a>${CATS.map(c=>`<a class="chip ${cat===c.id?"on":""}" href="${lnk(c.id)}">${c.name}</a>`).join("")}</div>
+  ${l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty">${empty}</div>`}</div>`;
+ },
+ product(id){
+  const p=byId(id);if(!p)return `<div class="wrap" style="padding-block:40px"><div class="empty">المنتج غير موجود. <a href="#/products" style="text-decoration:underline">جميع المنتجات</a></div></div>`;
+  const c=CATS.find(x=>x.id===p.cat),rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  const canBuy=p.price!=null;
+  return `<div class="wrap" style="padding-block:36px"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/products?cat=${c.id}">${c.name}</a> / ${p.n}</div>
+  <div class="pd"><div><div class="big" id="bigimg" ${p.img?`data-zoom="${p.img}" style="cursor:zoom-in"`:""}>${imgTag(p)}</div>${p.imgs&&p.imgs.length>1?`<div class="thumbs">${p.imgs.map((im,k)=>`<button class="th2 ${k?"":"on"}" data-gi="${k}" aria-label="صورة ${k+1}"><img src="${IMG}${im}" alt=""></button>`).join("")}</div>`:""}</div><div>
+   ${p.en?`<p class="en">${p.en}</p>`:""}<h1>${p.n}</h1><div class="pr">${canBuy?money(p.price):'<span style="font-size:18px;font-weight:400;opacity:.7">السعر يضاف لاحقًا</span>'}</div>
+   ${p.size?`<p><b>الحجم / الوزن:</b> ${p.size}</p>`:""}${p.d?`<p style="margin:8px 0 14px">${p.d}</p>`:""}${p.ing?`<p style="margin-bottom:14px"><b>المكونات:</b> ${p.ing}</p>`:""}
+   ${canBuy?`${p.variants&&p.variants.length?`<p style="font-weight:600">اختاري النوع</p><div class="opts" id="opts">${p.variants.map(v=>`<button class="opt" data-v="${v}" aria-pressed="false">${v}</button>`).join("")}</div><p class="err" id="verr" hidden>يرجى اختيار النوع أولًا</p>`:""}
+   <div class="row"><div class="qty"><button id="qm" aria-label="تقليل">−</button><span id="qv">1</span><button id="qp" aria-label="زيادة">+</button></div><button class="btn b1" id="addb">أضيفي إلى السلة</button><button class="btn b2" id="buyb">اشتري الآن</button></div>`:`<p class="note">سيتوفر الشراء فور إضافة السعر.</p>`}
+  </div></div>
+  ${rel.length?`<section class="s"><h2 class="t">منتجات مشابهة</h2><div class="grid">${rel.map(card).join("")}</div></section>`:""}</div>`;
+ },
+ cart(){
+  if(!cart.length)return `<div class="wrap" style="padding-block:40px"><div class="empty"><p style="margin-bottom:12px"><b>سلتك فارغة</b></p><a class="btn b1" href="#/products">ابدئي التسوق</a></div></div>`;
+  const t=totals();
+  return `<div class="wrap" style="padding-block:36px"><h1 class="t" style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">سلة التسوق</h1><div class="lay"><div>${cart.map(i=>{const p=byId(i.id);return `<div class="line"><div class="th">${imgTag(p)}</div><div class="inf"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${p.n}</b>${i.v?`<br><small>النوع: ${i.v}</small>`:""}<br><small>${money(p.price)}</small></div><button data-rm="${key(i)}" aria-label="حذف ${p.n}" style="color:#b00020">🗑</button></div><div style="display:flex;justify-content:space-between;align-items:center"><div class="qty"><button data-q="${key(i)}" data-d="-1" aria-label="تقليل">−</button><span>${i.q}</span><button data-q="${key(i)}" data-d="1" aria-label="زيادة">+</button></div><b>${money(p.price*i.q)}</b></div></div></div>`}).join("")}</div>
+  <div><div class="box sum"><h2 style="font-size:18px;margin-bottom:8px">ملخص الطلب</h2><div><span>المجموع الفرعي</span><span>${money(t.sub)}</span></div><div><span>الشحن</span><span>${t.ship==null?"يحدد عند تأكيد الطلب":money(t.ship)}</span></div><div class="tot"><span>الإجمالي</span><span>${money(t.total)}</span></div></div><a class="btn b2" style="width:100%;margin-top:12px;padding:13px" href="#/checkout">إتمام الطلب</a></div></div></div>`;
+ },
+ checkout(){
+  if(!cart.length)return views.cart();
+  const t=totals();
+  return `<div class="wrap" style="padding-block:36px"><h1 class="t" style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">إتمام الطلب</h1><div class="lay"><form class="box form" id="ck" novalidate>
+   <div><label for="nm">الاسم بالكامل</label><input class="in" id="nm" autocomplete="name"><p class="err" data-e="nm"></p></div>
+   <div><label for="ph">رقم الهاتف</label><input class="in" id="ph" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"><p class="err" data-e="ph"></p></div>
+   <div><label for="gv">المحافظة</label><select class="in" id="gv"><option value="">اختاري المحافظة</option>${["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"].map(g=>`<option>${g}</option>`).join("")}</select><p class="err" data-e="gv"></p></div>
+   <div><label for="ar">المنطقة</label><input class="in" id="ar"></div>
+   <div class="w"><label for="ad">العنوان بالتفصيل</label><textarea class="in" id="ad" rows="3"></textarea><p class="err" data-e="ad"></p></div>
+   <div class="w"><label for="nt">ملاحظات إضافية (اختياري)</label><textarea class="in" id="nt" rows="2"></textarea></div>
+   <p class="note w">طريقة الدفع: <b>الدفع عند الاستلام</b></p>
+   <p class="err w" id="wmsg" ${WHATSAPP_NUMBER?"hidden":""}>رقم واتساب غير مضبوط في الملف، لذلك لا يمكن إرسال الطلب حاليًا.</p>
+   <button class="btn b2 w" style="padding:13px;font-size:16px" ${WHATSAPP_NUMBER?"":"disabled"}>تأكيد الطلب وإرساله عبر واتساب</button></form>
+  <div class="box sum"><h2 style="font-size:18px;margin-bottom:8px">ملخص الطلب</h2>${cart.map(i=>{const p=byId(i.id);return `<div><span>${p.n}${i.v?` (${i.v})`:""} × ${i.q}</span><span>${money(p.price*i.q)}</span></div>`}).join("")}<div class="tot"><span>الإجمالي</span><span>${money(t.total)}</span></div>${t.ship==null?`<p style="font-size:12px;opacity:.7">الشحن يحدد عند تأكيد الطلب.</p>`:""}</div></div></div>`;
+ },
+ page(k){
+  const T={about:"من نحن",privacy:"سياسة الخصوصية",returns:"سياسة الاستبدال والاسترجاع",contact:"اتصل بنا",track:"متابعة الطلب"};
+  if(!T[k])return views.notfound();
+  let body;
+  if(k==="contact"){const l=waLink("مرحبًا، لدي استفسار");body=l?`<div class="box"><a class="btn wa" target="_blank" rel="noopener" href="${l}">💬 تواصلي عبر واتساب</a></div>`:`<div class="empty">بيانات التواصل ستظهر هنا بعد ضبط رقم واتساب في الملف.</div>`}
+  else if(k==="track")body=`<div class="box">تتبع الطلبات يتم عبر واتساب: أرسلي رقم طلبك وسنوافيك بحالته.${waLink("")?`<p style="margin-top:12px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink("مرحبًا، أريد متابعة طلبي رقم: ")}">💬 متابعة عبر واتساب</a></p>`:""}</div>`;
+  else body=`<div class="box">${POLICIES[k]}</div>`;
+  return `<div class="wrap static" style="padding-block:36px"><h1 style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">${T[k]}</h1>${body}</div>`;
+ },
+ notfound(){return `<div class="wrap" style="padding-block:40px"><div class="empty">الصفحة غير موجودة. <a href="#/" style="text-decoration:underline">الرئيسية</a></div></div>`}
+};
+
+let qty=1,variant="";
+function route(){
+  const [path,qs=""]=(location.hash||"#/").slice(1).split("?"),q=new URLSearchParams(qs),seg=path.split("/").filter(Boolean);
+  const app=$("#app");qty=1;variant="";
+  let html;
+  if(!seg.length)html=views.home();
+  else if(seg[0]==="products")html=views.products(q);
+  else if(seg[0]==="p")html=views.product(seg[1]);
+  else if(seg[0]==="cart")html=views.cart();
+  else if(seg[0]==="checkout")html=views.checkout();
+  else if(seg[0]==="page")html=views.page(seg[1]);
+  else html=views.notfound();
+  app.innerHTML=html;window.scrollTo(0,0);$("#nav").classList.remove("open");
+  const pr=seg[0]==="p"?byId(seg[1]):null;
+  document.title=(pr?pr.n+" | ":"")+"Organic Bee Beauty";
+  const fq=$("#fq");if(fq)fq.oninput=e=>{q.set("q",e.target.value);if(!e.target.value)q.delete("q");history.replaceState(null,"","#/products?"+q);const g=$("#app .grid,#app .empty");const cat=q.get("cat")||"",s=e.target.value.toLowerCase();const l=P.filter(p=>(!cat||p.cat===cat)&&(!s||(p.n+" "+(p.en||"")).toLowerCase().includes(s)));g.outerHTML=l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty">لا توجد منتجات مطابقة.</div>`};
+  const fs=$("#fs");if(fs)fs.onchange=e=>{q.set("sort",e.target.value);if(!e.target.value)q.delete("sort");location.hash="#/products?"+q};
+  const ck=$("#ck");if(ck)ck.onsubmit=submitOrder;
+}
+window.addEventListener("hashchange",route);
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-zoom]");if(!t)return;
+  if(t.dataset.add){add(t.dataset.add,null)}
+  else if(t.dataset.gi!==undefined){const p=byId(location.hash.split("/")[2]),im=p.imgs[Number(t.dataset.gi)],b=$("#bigimg");b.dataset.zoom=im;b.innerHTML=`<img src="${IMG}${im}" alt="${p.n}">`;document.querySelectorAll(".th2").forEach(x=>x.classList.toggle("on",x===t))}
+  else if(t.dataset.rm){cart=cart.filter(i=>key(i)!==t.dataset.rm);save();route()}
+  else if(t.dataset.q){const i=cart.find(x=>key(x)===t.dataset.q);i.q=Math.max(1,Math.min(99,i.q+Number(t.dataset.d)));save();route()}
+  else if(t.classList.contains("opt")){variant=t.dataset.v;document.querySelectorAll(".opt").forEach(o=>{const on=o===t;o.classList.toggle("on",on);o.setAttribute("aria-pressed",on)});$("#verr").hidden=true}
+  else if(t.id==="qm"){qty=Math.max(1,qty-1);$("#qv").textContent=qty}
+  else if(t.id==="qp"){qty=Math.min(99,qty+1);$("#qv").textContent=qty}
+  else if(t.id==="addb"||t.id==="buyb"){
+    const id=location.hash.split("/")[2],p=byId(id);
+    if(p.variants&&p.variants.length&&!variant){$("#verr").hidden=false;return}
+    add(id,variant||null,qty);if(t.id==="buyb")location.hash="#/cart"}
+  else if(t.dataset.zoom){const d=document.createElement("div");d.className="lb";d.setAttribute("role","dialog");d.setAttribute("aria-label","تكبير الصورة");d.innerHTML=`<img src="${IMG}${t.dataset.zoom}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector(".lb")?.remove()});
+
+function submitOrder(e){
+  e.preventDefault();
+  const v=id=>$("#"+id).value.trim(),er={};
+  if(v("nm").length<2)er.nm="يرجى إدخال الاسم";
+  if(!/^\+?[0-9]{10,14}$/.test(v("ph").replace(/[\s-]/g,"")))er.ph="رقم الهاتف غير صحيح";
+  if(!v("gv"))er.gv="اختاري المحافظة";
+  if(v("ad").length<8)er.ad="اكتبي العنوان بالتفصيل";
+  document.querySelectorAll("[data-e]").forEach(x=>x.textContent=er[x.dataset.e]||"");
+  if(Object.keys(er).length)return;
+  const t=totals(),no="OBB-"+Date.now().toString().slice(-8);
+  const msg=[`طلب جديد رقم ${no}`,`الاسم: ${v("nm")}`,`الهاتف: ${v("ph")}`,"","المنتجات:",...cart.map(i=>{const p=byId(i.id);return `- ${p.n}${i.v?` (${i.v})`:""} × ${i.q} = ${money(p.price*i.q)}`}),"",`الشحن: ${t.ship==null?"يحدد عند التأكيد":money(t.ship)}`,`الإجمالي: ${money(t.total)}`,"",`العنوان: ${v("gv")}${v("ar")?" - "+v("ar"):""} - ${v("ad")}`,v("nt")?`ملاحظات: ${v("nt")}`:"","الدفع: عند الاستلام"].filter(x=>x!==null&&x!==undefined).join("\n");
+  const url=waLink(msg);if(!url)return;
+  window.open(url,"_blank","noopener");
+  cart=[];save();
+  $("#app").innerHTML=`<div class="wrap" style="padding-block:56px"><div class="box" style="max-width:480px;margin:auto;text-align:center"><div style="font-size:48px">✅</div><h1 style="font-size:24px;margin:8px 0">تم تجهيز طلبك</h1><p>رقم الطلب: <b dir="ltr">${no}</b></p><p style="margin:10px 0 18px;font-size:14px">أكملي الإرسال من نافذة واتساب التي فُتحت. الدفع عند الاستلام.</p><a class="btn b1" href="#/">العودة للرئيسية</a></div></div>`;
+}
+
+$("#burger").onclick=e=>{const o=$("#nav").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};
+$("#sbtn").onclick=()=>{const b=$("#sbox");b.hidden=!b.hidden;if(!b.hidden)$("#sin").focus()};
+$("#sin").onkeydown=e=>{if(e.key==="Enter"){location.hash="#/products?q="+encodeURIComponent(e.target.value.trim());$("#sbox").hidden=true}};
+$("#yr").textContent=new Date().getFullYear();
+const wl=waLink("مرحبًا، لدي استفسار عن منتجات Organic Bee Beauty");
+if(wl){const w=$("#wa");w.href=wl;w.style.display="grid"}else $("#cfgbar").hidden=false;
+badge();route();
+</script>
+</body>
+</html>
