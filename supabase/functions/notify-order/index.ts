@@ -5,6 +5,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
+const SHEET_URL = Deno.env.get('SHEET_WEBHOOK_URL') ?? ''; // رابط Google Apps Script الخاص بشيت الطلبات
 const ALLOWED_ORIGIN = Deno.env.get('ALLOWED_ORIGIN') ?? '*';
 const cors = {
   'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
@@ -20,7 +21,7 @@ Deno.serve(async (req) => {
   try {
     const { order_number } = await req.json().catch(() => ({}));
     if (!/^[A-Za-z0-9-]{3,30}$/.test(String(order_number ?? ''))) return json({ error: 'bad_request' }, 400);
-    if (!RESEND_KEY) return json({ skipped: 'no_email_key' });
+    if (!RESEND_KEY && !SHEET_URL) return json({ skipped: 'nothing_configured' });
 
     const db = createClient(SUPABASE_URL, SERVICE_KEY);
     // الطلب يجب أن يكون جديداً (آخر 15 دقيقة) ولم يُرسل عنه إشعار من قبل: يمنع التكرار والإساءة
@@ -34,7 +35,28 @@ Deno.serve(async (req) => {
       db.from('site_settings').select('value').eq('key', 'contact_email').maybeSingle(),
     ]);
     const to = (st?.value ?? '').trim();
-    if (!to) return json({ skipped: 'no_recipient' });
+    const result: Record<string, string> = {};
+
+    // 1) إضافة الطلب كصف في شيت جوجل
+    if (SHEET_URL) {
+      try {
+        const r = await fetch(SHEET_URL, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            created_at: claimed.created_at, order_number: claimed.order_number, name: claimed.customer_name, phone: claimed.phone,
+            governorate: claimed.governorate, area: claimed.area ?? '', address: claimed.address,
+            items: (items ?? []).map((i) => `${i.product_name}${i.variant ? ` (${i.variant})` : ''} × ${i.quantity}`).join(' | '),
+            subtotal: claimed.subtotal, discount: claimed.discount, shipping: claimed.shipping, total: claimed.total,
+            payment: claimed.payment_method, notes: claimed.notes ?? '', status: claimed.status,
+          }),
+        });
+        result.sheet = r.ok ? 'ok' : `failed_${r.status}`;
+      } catch (_e) { result.sheet = 'failed'; }
+    }
+    if (!RESEND_KEY || !to) {
+      if (result.sheet !== 'ok') await db.from('orders').update({ notified_at: null }).eq('id', claimed.id);
+      return json({ ok: result.sheet === 'ok', ...result });
+    }
 
     const rows = (items ?? []).map((i) =>
       `<tr><td style="padding:6px 8px;border-bottom:1px solid #eee">${esc(i.product_name)}${i.variant ? ` (${esc(i.variant)})` : ''}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:center">${esc(i.quantity)}</td><td style="padding:6px 8px;border-bottom:1px solid #eee">${egp(i.line_total)}</td></tr>`).join('');
@@ -54,10 +76,10 @@ Deno.serve(async (req) => {
       body: JSON.stringify({ from: 'Organic Bee Beauty <onboarding@resend.dev>', to: [to], subject: `طلب جديد ${claimed.order_number} - ${egp(claimed.total)}`, html }),
     });
     if (!r.ok) {
-      await db.from('orders').update({ notified_at: null }).eq('id', claimed.id); // للسماح بإعادة المحاولة
-      return json({ error: 'email_failed', status: r.status }, 502);
+      if (result.sheet !== 'ok') await db.from('orders').update({ notified_at: null }).eq('id', claimed.id); // للسماح بإعادة المحاولة
+      return json({ error: 'email_failed', status: r.status, ...result }, 502);
     }
-    return json({ ok: true });
+    return json({ ok: true, email: 'ok', ...result });
   } catch (_e) {
     return json({ error: 'server_error' }, 500);
   }
