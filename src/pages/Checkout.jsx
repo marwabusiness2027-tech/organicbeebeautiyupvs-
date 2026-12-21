@@ -44,6 +44,8 @@ export default function Checkout() {
     setBusy(false);
     if (error) { setServerErr(error.message || 'تعذر إرسال الطلب، حاولي مرة أخرى'); return; }
     cart.clear();
+    // إشعار تلقائي لصاحبة المتجر بالإيميل (لا يؤثر على العميل إن فشل)
+    supabase.functions.invoke('notify-order', { body: { order_number: data.order_number } }).catch(() => {});
     setDone({ ...data, items: snapshot, customer: f, shippingUnknown });
   };
 
