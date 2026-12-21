@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../context/CatalogContext';
 import { waLink } from '../lib/format';
+import InstagramIcon from './InstagramIcon';
 
 export default function Footer() {
   const { settings: s } = useCatalog();
@@ -32,7 +33,8 @@ export default function Footer() {
             {s.contact_phone && <li dir="ltr" className="text-end"><a href={`tel:${s.contact_phone}`}>{s.contact_phone}</a></li>}
             {s.contact_email && <li><a href={`mailto:${s.contact_email}`}>{s.contact_email}</a></li>}
             {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer">واتساب</a></li>}
-            {!s.contact_phone && !s.contact_email && !wa && <li>بيانات التواصل تضاف من لوحة التحكم</li>}
+            {s.instagram_url && <li><a href={s.instagram_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2"><InstagramIcon className="h-4 w-4" /> تابعينا على انستجرام</a></li>}
+            {!s.contact_phone && !s.contact_email && !wa && !s.instagram_url && <li>بيانات التواصل تضاف من لوحة التحكم</li>}
           </ul>
         </div>
       </div>

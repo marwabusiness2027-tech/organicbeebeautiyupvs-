@@ -7,7 +7,7 @@ import { Field, Notice } from './ui';
 
 const GROUPS = [
   ['الصفحة الرئيسية', [['hero_title', 'عنوان القسم الرئيسي'], ['hero_description', 'الوصف', 'area'], ['hero_button', 'نص الزر'], ['announcement', 'شريط إعلان أعلى الموقع (اتركيه فارغًا لإخفائه)']]],
-  ['التواصل والشحن', [['whatsapp_number', 'رقم واتساب (مثال 01xxxxxxxxx أو 201xxxxxxxxx)', 'tel'], ['contact_phone', 'هاتف التواصل', 'tel'], ['contact_email', 'البريد الإلكتروني'], ['contact_address', 'العنوان'], ['shipping_rates', 'الشحن حسب المحافظة — سطر لكل محافظة بصيغة: الجيزة=80', 'area'], ['shipping_fee', 'تكلفة الشحن للمحافظات غير المذكورة (جنيه) — فارغ = تحدد عند التأكيد', 'number'], ['free_shipping_threshold', 'شحن مجاني عند طلب بقيمة (جنيه) — اختياري', 'number']]],
+  ['التواصل والشحن', [['whatsapp_number', 'رقم واتساب (مثال 01xxxxxxxxx أو 201xxxxxxxxx)', 'tel'], ['contact_phone', 'هاتف التواصل', 'tel'], ['contact_email', 'البريد الإلكتروني'], ['instagram_url', 'رابط انستجرام (https://www.instagram.com/...)'], ['contact_address', 'العنوان'], ['shipping_rates', 'الشحن حسب المحافظة — سطر لكل محافظة بصيغة: الجيزة=80', 'area'], ['shipping_fee', 'تكلفة الشحن للمحافظات غير المذكورة (جنيه) — فارغ = تحدد عند التأكيد', 'number'], ['free_shipping_threshold', 'شحن مجاني عند طلب بقيمة (جنيه) — اختياري', 'number']]],
   ['المحادثة والمساعد الذكي', [['chat_enabled', 'تفعيل نافذة المحادثة في الموقع', 'bool'], ['ai_enabled', 'تفعيل المساعد الذكي (عند الإيقاف تذهب المحادثات لموظف)', 'bool'], ['ai_daily_limit', 'الحد الأقصى لردود المساعد يوميًا (للتحكم في التكلفة)', 'number'], ['chat_greeting', 'رسالة الترحيب', 'area']]],
   ['الصفحات', [['about_text', 'من نحن', 'area'], ['policy_privacy', 'سياسة الخصوصية', 'area'], ['policy_returns', 'سياسة الاستبدال والاسترجاع', 'area']]],
 ];

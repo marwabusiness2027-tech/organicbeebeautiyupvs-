@@ -3,6 +3,7 @@ import { Droplets, Flower2, Gift, Sparkles } from 'lucide-react';
 import Seo from '../components/Seo';
 import ProductCard from '../components/ProductCard';
 import ProductImage from '../components/ProductImage';
+import InstagramIcon from '../components/InstagramIcon';
 import { useCatalog } from '../context/CatalogContext';
 
 const ICONS = { hair: Sparkles, skin: Flower2, body: Droplets, collections: Gift };
@@ -30,7 +31,14 @@ export default function Home() {
             <p className="mb-3 text-sm font-bold tracking-wide text-gold-600" dir="ltr">Natural • Elegant • Organic</p>
             <h1 className="mb-4 text-4xl font-extrabold leading-tight text-wine sm:text-5xl">{s.hero_title}</h1>
             <p className={`mb-7 max-w-xl leading-8 text-wine/80 ${s.hero_image ? 'mx-auto' : ''}`}>{s.hero_description}</p>
-            <Link to="/products" className="btn-gold px-8 py-3 text-base">{s.hero_button || 'تسوقي الآن'}</Link>
+            <div className={`flex flex-wrap items-center gap-3 ${s.hero_image ? 'justify-center' : ''}`}>
+              <Link to="/products" className="btn-gold px-8 py-3 text-base">{s.hero_button || 'تسوقي الآن'}</Link>
+              {s.instagram_url && (
+                <a href={s.instagram_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-wine px-6 py-3 text-base font-bold text-wine transition hover:bg-wine hover:text-ivory">
+                  <InstagramIcon /> تابعينا على انستجرام
+                </a>
+              )}
+            </div>
           </div>
           {!s.hero_image && (
             <div className="relative">

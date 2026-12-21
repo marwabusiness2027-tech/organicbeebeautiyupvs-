@@ -5,6 +5,7 @@ import { Empty } from '../components/States';
 import { useCatalog } from '../context/CatalogContext';
 import ContactForm from '../components/contact/ContactForm';
 import { waLink } from '../lib/format';
+import InstagramIcon from '../components/InstagramIcon';
 
 function TextPage({ title, text }) {
   return (
@@ -25,6 +26,7 @@ export function Contact() {
   const wa = waLink(s.whatsapp_number, 'مرحبًا، لدي استفسار');
   const rows = [
     wa && { Icon: MessageCircle, label: 'واتساب', href: wa, text: 'ابدئي محادثة' },
+    s.instagram_url && { Icon: InstagramIcon, label: 'انستجرام', href: s.instagram_url, text: 'تابعينا على انستجرام' },
     s.contact_phone && { Icon: Phone, label: 'الهاتف', href: `tel:${s.contact_phone}`, text: s.contact_phone, ltr: true },
     s.contact_email && { Icon: Mail, label: 'البريد الإلكتروني', href: `mailto:${s.contact_email}`, text: s.contact_email, ltr: true },
     s.contact_address && { Icon: MapPin, label: 'العنوان', text: s.contact_address },
