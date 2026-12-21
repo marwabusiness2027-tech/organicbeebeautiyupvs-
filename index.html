@@ -36,6 +36,7 @@ nav.main a{font-size:14px;font-weight:600}nav.main a:hover,nav.main a.on{color:v
 .hero{background:linear-gradient(135deg,var(--cream),var(--ivory) 55%,var(--blush))}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-block:64px}
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.25;font-weight:800;color:var(--forest);margin-bottom:14px}
+.hero .cover{text-align:center}.hero .cover img{max-height:460px;width:auto;max-width:100%;border-radius:24px;box-shadow:0 10px 30px rgba(110,47,58,.15)}
 .hero p{max-width:520px;margin-bottom:24px;color:rgba(74,29,38,.8)}
 .collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .collage a{background:#fff;border-radius:24px;padding:8px;box-shadow:0 8px 30px rgba(110,47,58,.08)}
@@ -207,7 +208,7 @@ const views={
  home(){
   const feat=P.filter(p=>p.img&&p.price!=null);
   return `<section class="hero"><div class="wrap"><div><h1>جمالك يبدأ من العناية الطبيعية</h1><p>اكتشفي مجموعة Organic Bee Beauty للعناية بالشعر والبشرة والجسم، واختاري المنتجات المناسبة لروتين جمالك اليومي.</p><a class="btn b2" style="padding:13px 32px;font-size:16px" href="#/products">تسوقي الآن</a></div>
-   <div class="collage">${feat.slice(0,3).map(p=>`<a href="#/p/${p.id}">${imgTag(p)}</a>`).join("")}</div></div></section>
+   <div class="cover"><img src="images/hero.webp" alt="Organic Bee Beauty" width="1051" height="1496"></div></div></section>
   <div class="wrap"><section class="s"><h2 class="t">تسوقي حسب القسم</h2><div class="cats">${CATS.map(c=>`<a class="cat" href="#/products?cat=${c.id}"><div class="em">${c.em}</div><b>${c.name}</b><small>${c.en}</small></a>`).join("")}</div></section>
   <section class="s" style="padding-top:0"><h2 class="t">المنتجات الأكثر طلبًا</h2><div class="grid">${P.filter(p=>p.price!=null).sort((a,b)=>!!b.img-!!a.img).slice(0,8).map(card).join("")}</div><p style="text-align:center;margin-top:24px"><a class="btn b3" href="#/products">عرض جميع المنتجات</a></p></section></div>
   <section style="background:rgba(251,238,233,.7);padding:48px 0"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center" id="coll"><div style="background:#fff;border-radius:24px;padding:16px;height:300px"><img src="${IMG}14.webp" alt="مجموعة الشامبوهات الثلاثة" style="width:100%;height:100%;object-fit:contain" onerror="this.outerHTML='<div class=ph>🌿<span>الصورة قريبًا</span></div>'"></div><div><h2 class="t">مجموعة منتجات الشعر</h2><p style="margin-bottom:20px">شامبو الأرجان والعسل، شامبو الشيا والعسل، وشامبو ضد القشرة. أكملي الروتين بالبلسم وماسك الشعر.</p><a class="btn b1" href="#/products?cat=hair">تسوقي منتجات الشعر</a></div></div></section>`;
