@@ -32,7 +32,7 @@ nav.main a{font-size:14px;font-weight:600}nav.main a:hover,nav.main a.on{color:v
 .b1{background:var(--forest);color:var(--ivory)}.b1:hover:not(:disabled){background:var(--forest2)}
 .b2{background:var(--gold);color:var(--ink)}.b2:hover:not(:disabled){background:var(--gold2);color:#fff}
 .b3{border:1px solid rgba(110,47,58,.3)}.b3:hover:not(:disabled){background:var(--forest);color:var(--ivory)}
-.wa{background:#25D366;color:#fff}
+.wa{background:#25D366;color:#fff}.ig{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);color:#fff}
 .hero{background:linear-gradient(135deg,var(--cream),var(--ivory) 55%,var(--blush))}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding-block:36px 56px}
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.25;font-weight:800;color:var(--forest);margin-bottom:14px}
@@ -91,7 +91,7 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 .empty{text-align:center;padding:48px 16px;background:rgba(251,238,233,.7);border-radius:24px}
 .static{max-width:760px}.static .box{white-space:pre-line;line-height:2}
 footer{background:var(--forest);color:var(--ivory);margin-top:56px;padding:36px 0 18px}
-footer .g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px}
+footer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:14px}
 footer h4{color:var(--gold);margin-bottom:8px}footer a{display:block;opacity:.85;margin:4px 0}
 footer .c{text-align:center;font-size:12px;opacity:.6;margin-top:22px}
 #wa{position:fixed;bottom:20px;inset-inline-start:20px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:none;place-items:center;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:40}
@@ -134,6 +134,7 @@ footer .c{text-align:center;font-size:12px;opacity:.6;margin-top:22px}
     <div class="g">
       <div><h4>🐝 Organic Bee Beauty</h4>عناية طبيعية بالشعر والبشرة والجسم.</div>
       <div><h4>المعلومات</h4><a href="#/page/about">من نحن</a><a href="#/page/contact">اتصل بنا</a><a href="#/page/privacy">سياسة الخصوصية</a><a href="#/page/returns">سياسة الاستبدال والاسترجاع</a></div>
+      <div><h4>تابعينا</h4><a target="_blank" rel="noopener" href="https://www.instagram.com/organicbee.beauty">انستجرام</a></div>
       <div><h4>تسوقي</h4><a href="#/products?cat=hair">منتجات الشعر</a><a href="#/products?cat=skin">منتجات البشرة</a><a href="#/products?cat=body">منتجات الجسم</a></div>
     </div>
     <p class="c">© <span id="yr"></span> Organic Bee Beauty. جميع الحقوق محفوظة.</p>
@@ -146,6 +147,8 @@ footer .c{text-align:center;font-size:12px;opacity:.6;margin-top:22px}
 /* ======================= إعدادات المتجر (عدّليها هنا) ======================= */
 const WHATSAPP_NUMBER = "01070276913";   // رقم واتساب المتجر
 const SHIPPING_FEE = null;    // شحن المحافظات غير المذكورة أدناه — null = يحدد عند تأكيد الطلب
+const INSTAGRAM_URL = "https://www.instagram.com/organicbee.beauty";   // رابط انستجرام
+const IG_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
 const SHIPPING_RATES = {"القاهرة":130,"الجيزة":80};   // الشحن حسب المحافظة (جنيه)
 const IMG = "images/products/"; // مجلد الصور بجانب هذا الملف
 const POLICIES = {
@@ -209,7 +212,7 @@ function card(p){
 const views={
  home(){
   const feat=P.filter(p=>p.img&&p.price!=null);
-  return `<section class="hero"><div class="wrap"><div><h1>جمالك يبدأ من العناية الطبيعية</h1><p>اكتشفي مجموعة Organic Bee Beauty للعناية بالشعر والبشرة والجسم، واختاري المنتجات المناسبة لروتين جمالك اليومي.</p><a class="btn b2" style="padding:13px 32px;font-size:16px" href="#/products">تسوقي الآن</a></div>
+  return `<section class="hero"><div class="wrap"><div><h1>جمالك يبدأ من العناية الطبيعية</h1><p>اكتشفي مجموعة Organic Bee Beauty للعناية بالشعر والبشرة والجسم، واختاري المنتجات المناسبة لروتين جمالك اليومي.</p><a class="btn b2" style="padding:13px 32px;font-size:16px" href="#/products">تسوقي الآن</a> <a class="btn ig" style="padding:13px 26px;font-size:16px;margin-inline-start:8px" target="_blank" rel="noopener" href="${INSTAGRAM_URL}">${IG_ICON} تابعينا على انستجرام</a></div>
    <div class="cover"><img src="images/hero.webp" alt="Organic Bee Beauty" width="2048" height="768"></div></div></section>
   <div class="wrap"><section class="s"><h2 class="t">تسوقي حسب القسم</h2><div class="cats">${CATS.map(c=>`<a class="cat" href="#/products?cat=${c.id}"><div class="em">${c.em}</div><b>${c.name}</b><small>${c.en}</small></a>`).join("")}</div></section>
   <section class="s" style="padding-top:0"><h2 class="t">المنتجات الأكثر طلبًا</h2><div class="grid">${P.filter(p=>p.price!=null).sort((a,b)=>!!b.img-!!a.img).slice(0,8).map(card).join("")}</div><p style="text-align:center;margin-top:24px"><a class="btn b3" href="#/products">عرض جميع المنتجات</a></p></section></div>
@@ -268,7 +271,7 @@ const views={
   const T={about:"من نحن",privacy:"سياسة الخصوصية",returns:"سياسة الاستبدال والاسترجاع",contact:"اتصل بنا",track:"متابعة الطلب"};
   if(!T[k])return views.notfound();
   let body;
-  if(k==="contact"){const l=waLink("مرحبًا، لدي استفسار");body=l?`<div class="box"><a class="btn wa" target="_blank" rel="noopener" href="${l}">💬 تواصلي عبر واتساب</a></div>`:`<div class="empty">بيانات التواصل ستظهر هنا بعد ضبط رقم واتساب في الملف.</div>`}
+  if(k==="contact"){const l=waLink("مرحبًا، لدي استفسار");body=l?`<div class="box"><a class="btn wa" target="_blank" rel="noopener" href="${l}">💬 تواصلي عبر واتساب</a> <a class="btn ig" target="_blank" rel="noopener" href="${INSTAGRAM_URL}">${IG_ICON} انستجرام</a></div>`:`<div class="empty">بيانات التواصل ستظهر هنا بعد ضبط رقم واتساب في الملف.</div>`}
   else if(k==="track")body=`<div class="box">تتبع الطلبات يتم عبر واتساب: أرسلي رقم طلبك وسنوافيك بحالته.${waLink("")?`<p style="margin-top:12px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink("مرحبًا، أريد متابعة طلبي رقم: ")}">💬 متابعة عبر واتساب</a></p>`:""}</div>`;
   else body=`<div class="box">${POLICIES[k].replace(/\n/g,"<br>")}</div>`;
   return `<div class="wrap static" style="padding-block:36px"><h1 style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">${T[k]}</h1>${body}</div>`;
