@@ -38,3 +38,15 @@ export function waLink(number, text) {
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/$/, '');
 export const absUrl = (u) => (!u ? '' : /^https?:/.test(u) ? u : SITE_URL + u);
+
+// الشحن حسب المحافظة: سطر لكل محافظة بصيغة «المحافظة=السعر»
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+export function parseRates(text) {
+  const out = {};
+  String(text || '').split(/\r?\n/).forEach((line) => {
+    const [k, ...rest] = line.split('=');
+    const val = rest.join('=').trim().replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d));
+    if (k && k.trim() && /^[0-9]+(\.[0-9]+)?$/.test(val)) out[k.trim()] = Number(val);
+  });
+  return out;
+}

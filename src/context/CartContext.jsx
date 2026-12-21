@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { effectivePrice } from '../lib/format';
+import { effectivePrice, parseRates } from '../lib/format';
 import { useCatalog } from './CatalogContext';
 
 const KEY = 'obb_cart_v1';
@@ -16,6 +16,7 @@ export function CartProvider({ children }) {
   const { products, settings } = useCatalog();
   const [raw, setRaw] = useState(read);
   const [coupon, setCoupon] = useState(null); // { code, discount }
+  const [governorate, setGovernorate] = useState('');
 
   // السلة تبقى محفوظة حتى بعد إغلاق الموقع
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(raw)); } catch { /* التخزين غير متاح */ } }, [raw]);
@@ -50,14 +51,19 @@ export function CartProvider({ children }) {
 
   const subtotal = lines.reduce((s, l) => s + l.total, 0);
   const discount = coupon?.discount || 0;
-  const fee = num(settings.shipping_fee);
+  const rates = useMemo(() => parseRates(settings.shipping_rates), [settings.shipping_rates]);
+  const hasRates = Object.keys(rates).length > 0;
+  const defaultFee = num(settings.shipping_fee);
+  const fee = governorate && rates[governorate] != null ? rates[governorate] : defaultFee;
   const threshold = num(settings.free_shipping_threshold);
+  // null = غير محدد بعد (قبل اختيار المحافظة، أو محافظة بلا سعر)
   const shipping = fee == null ? null : threshold != null && subtotal - discount >= threshold ? 0 : fee;
+  const shippingNote = shipping != null ? null : hasRates && !governorate ? 'يحدد حسب المحافظة' : 'يحدد عند تأكيد الطلب';
   const total = subtotal - discount + (shipping || 0);
   const count = lines.reduce((s, l) => s + l.qty, 0);
 
   return (
-    <Ctx.Provider value={{ lines, count, subtotal, discount, shipping, total, coupon, add, setQty, remove, clear, applyCoupon, clearCoupon: () => setCoupon(null), payloadItems }}>
+    <Ctx.Provider value={{ lines, count, subtotal, discount, shipping, shippingNote, governorate, setGovernorate, total, coupon, add, setQty, remove, clear, applyCoupon, clearCoupon: () => setCoupon(null), payloadItems }}>
       {children}
     </Ctx.Provider>
   );

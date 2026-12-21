@@ -126,7 +126,8 @@ Deno.serve(async (req) => {
     });
     const store = {
       payment: 'الدفع عند الاستلام',
-      shipping_fee_egp: S.shipping_fee ? Number(S.shipping_fee) : 'غير محددة بعد (تحدد عند تأكيد الطلب)',
+      shipping_by_governorate_egp: S.shipping_rates || null,
+      shipping_fee_other_governorates_egp: S.shipping_fee ? Number(S.shipping_fee) : 'غير محددة (تحدد عند تأكيد الطلب)',
       free_shipping_from_egp: S.free_shipping_threshold ? Number(S.free_shipping_threshold) : 'لا يوجد',
       returns_policy: S.policy_returns || null,
       about: S.about_text || null,

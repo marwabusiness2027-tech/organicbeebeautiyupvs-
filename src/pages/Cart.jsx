@@ -8,7 +8,7 @@ import { useCart } from '../context/CartContext';
 import { money } from '../lib/format';
 
 export function Summary({ withCoupon = true }) {
-  const { subtotal, discount, shipping, total, coupon, applyCoupon, clearCoupon } = useCart();
+  const { subtotal, discount, shipping, shippingNote, total, coupon, applyCoupon, clearCoupon } = useCart();
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +43,7 @@ export function Summary({ withCoupon = true }) {
       <dl className="grid gap-2 text-sm">
         <div className="flex justify-between"><dt>المجموع الفرعي</dt><dd>{money(subtotal)}</dd></div>
         {discount > 0 && <div className="flex justify-between text-green-700"><dt>الخصم</dt><dd>- {money(discount)}</dd></div>}
-        <div className="flex justify-between"><dt>الشحن</dt><dd>{shipping == null ? 'يحدد عند تأكيد الطلب' : shipping === 0 ? 'مجاني' : money(shipping)}</dd></div>
+        <div className="flex justify-between"><dt>الشحن</dt><dd>{shipping == null ? shippingNote : shipping === 0 ? 'مجاني' : money(shipping)}</dd></div>
         <div className="mt-2 flex justify-between border-t border-wine/10 pt-3 text-lg font-extrabold"><dt>الإجمالي</dt><dd>{money(total)}</dd></div>
       </dl>
     </aside>

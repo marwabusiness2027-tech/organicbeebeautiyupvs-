@@ -36,6 +36,7 @@ export default function Checkout() {
     const v = validate(f); setErrs(v); setServerErr('');
     if (Object.keys(v).length) return;
     setBusy(true);
+    const shippingUnknown = cart.shipping == null;
     const snapshot = cart.lines.map((l) => ({ name: l.product.name_ar, variant: l.variant, qty: l.qty, price: l.price }));
     const { data, error } = await supabase.rpc('place_order', {
       p_customer: { ...f, phone: f.phone.replace(/[\s-]/g, '') }, p_items: cart.payloadItems, p_coupon: cart.coupon?.code || null,
@@ -43,7 +44,7 @@ export default function Checkout() {
     setBusy(false);
     if (error) { setServerErr(error.message || 'تعذر إرسال الطلب، حاولي مرة أخرى'); return; }
     cart.clear();
-    setDone({ ...data, items: snapshot, customer: f });
+    setDone({ ...data, items: snapshot, customer: f, shippingUnknown });
   };
 
   if (done) {
@@ -51,7 +52,7 @@ export default function Checkout() {
       `طلب جديد رقم ${done.order_number}`, `الاسم: ${done.customer.name}`, `الهاتف: ${done.customer.phone}`, '',
       'المنتجات:', ...done.items.map((i) => `- ${i.name}${i.variant ? ` (${i.variant})` : ''} × ${i.qty} = ${money(i.price * i.qty)}`), '',
       done.discount > 0 ? `الخصم: ${money(done.discount)}` : null,
-      `الشحن: ${Number(done.shipping) === 0 ? 'مجاني / يحدد لاحقًا' : money(done.shipping)}`,
+      `الشحن: ${done.shippingUnknown ? 'يحدد عند تأكيد الطلب' : Number(done.shipping) === 0 ? 'مجاني' : money(done.shipping)}`,
       `الإجمالي: ${money(done.total)}`, '',
       `العنوان: ${done.customer.governorate}${done.customer.area ? ' - ' + done.customer.area : ''} - ${done.customer.address}`,
     ].filter((x) => x !== null).join('\n');
@@ -96,7 +97,7 @@ export default function Checkout() {
           {field('phone', 'رقم الهاتف', { input: { type: 'tel', dir: 'ltr', inputMode: 'tel', autoComplete: 'tel', placeholder: '01xxxxxxxxx' } })}
           <div>
             <label className="label" htmlFor="governorate">المحافظة</label>
-            <select id="governorate" className="input" value={f.governorate} onChange={on('governorate')}>
+            <select id="governorate" className="input" value={f.governorate} onChange={(e) => { on('governorate')(e); cart.setGovernorate(e.target.value); }}>
               <option value="">اختاري المحافظة</option>
               {GOVERNORATES.map((g) => <option key={g}>{g}</option>)}
             </select>
