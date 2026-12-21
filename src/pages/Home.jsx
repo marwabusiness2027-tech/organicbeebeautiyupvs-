@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import ProductCard from '../components/ProductCard';
 import ProductImage from '../components/ProductImage';
 import InstagramIcon from '../components/InstagramIcon';
+import FacebookIcon from '../components/FacebookIcon';
 import { useCatalog } from '../context/CatalogContext';
 
 const ICONS = { hair: Sparkles, skin: Flower2, body: Droplets, collections: Gift };
@@ -36,6 +37,11 @@ export default function Home() {
               {s.instagram_url && (
                 <a href={s.instagram_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-wine px-6 py-3 text-base font-bold text-wine transition hover:bg-wine hover:text-ivory">
                   <InstagramIcon /> تابعينا على انستجرام
+                </a>
+              )}
+              {s.facebook_url && (
+                <a href={s.facebook_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-wine px-6 py-3 text-base font-bold text-wine transition hover:bg-wine hover:text-ivory">
+                  <FacebookIcon /> تابعينا على فيسبوك
                 </a>
               )}
             </div>
