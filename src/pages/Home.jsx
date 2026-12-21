@@ -20,17 +20,20 @@ export default function Home() {
     <>
       <Seo description={s.hero_description} />
       <section className="bg-gradient-to-bl from-cream via-ivory to-blush">
-        <div className="container-x grid items-center gap-8 py-12 lg:grid-cols-2 lg:py-20">
+        {s.hero_image && (
+          <div className="container-x pt-6">
+            <img src={s.hero_image} alt="Organic Bee Beauty" width="2048" height="768" className="h-auto w-full rounded-3xl shadow-lg" />
+          </div>
+        )}
+        <div className={`container-x grid items-center gap-8 ${s.hero_image ? 'justify-items-center py-10 text-center' : 'py-12 lg:grid-cols-2 lg:py-20'}`}>
           <div>
             <p className="mb-3 text-sm font-bold tracking-wide text-gold-600" dir="ltr">Natural • Elegant • Organic</p>
             <h1 className="mb-4 text-4xl font-extrabold leading-tight text-wine sm:text-5xl">{s.hero_title}</h1>
-            <p className="mb-7 max-w-xl leading-8 text-wine/80">{s.hero_description}</p>
+            <p className={`mb-7 max-w-xl leading-8 text-wine/80 ${s.hero_image ? 'mx-auto' : ''}`}>{s.hero_description}</p>
             <Link to="/products" className="btn-gold px-8 py-3 text-base">{s.hero_button || 'تسوقي الآن'}</Link>
           </div>
-          <div className="relative">
-            {s.hero_image ? (
-              <ProductImage src={s.hero_image} alt="منتجات Organic Bee Beauty" className="mx-auto max-h-[28rem] w-full rounded-3xl" />
-            ) : (
+          {!s.hero_image && (
+            <div className="relative">
               <div className="grid grid-cols-3 gap-3">
                 {collageImgs.map((p) => (
                   <Link key={p.id} to={`/product/${encodeURIComponent(p.slug)}`} className="card overflow-hidden bg-white p-2 first:mt-8 last:mt-8">
@@ -38,8 +41,8 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
