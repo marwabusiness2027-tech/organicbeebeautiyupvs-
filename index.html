@@ -144,13 +144,14 @@ footer .c{text-align:center;font-size:12px;opacity:.6;margin-top:22px}
 
 <script>
 /* ======================= إعدادات المتجر (عدّليها هنا) ======================= */
-const WHATSAPP_NUMBER = "";   // مثال: "01xxxxxxxxx" — لا يوجد رقم افتراضي
-const SHIPPING_FEE = null;    // مثال: 50 — اتركيه null لتحديد الشحن عند تأكيد الطلب
+const WHATSAPP_NUMBER = "01070276913";   // رقم واتساب المتجر
+const SHIPPING_FEE = null;    // شحن المحافظات غير المذكورة أدناه — null = يحدد عند تأكيد الطلب
+const SHIPPING_RATES = {"القاهرة":130,"الجيزة":80};   // الشحن حسب المحافظة (جنيه)
 const IMG = "images/products/"; // مجلد الصور بجانب هذا الملف
 const POLICIES = {
   about: "Organic Bee Beauty علامة متخصصة في منتجات العناية بالشعر والبشرة والجسم، نقدّم منتجات مستوحاة من الطبيعة لروتين جمالك اليومي.",
   privacy: "نحترم خصوصيتك. نستخدم اسمك ورقم هاتفك وعنوانك فقط لمعالجة طلبك وتوصيله والتواصل معك بشأنه، ولا نبيع بياناتك.",
-  returns: "للاستبدال أو الاسترجاع تواصلي معنا عبر واتساب مع رقم الطلب وسنوضح لك الخطوات المتاحة حسب حالة المنتج."
+  returns: "المعاينة عند الاستلام فقط.\nيمكنك معاينة المنتج أمام مندوب التوصيل عند الاستلام وقبل الدفع.\nبعد إتمام الاستلام لا يتم الاستبدال أو الاسترجاع."
 };
 /* ========================= الكتالوج والأسعار (كما وردت) ===================== */
 const CATS = [
@@ -196,7 +197,8 @@ const badge=()=>{const n=cart.reduce((s,i)=>s+i.q,0),b=$("#cnt");b.hidden=!n;b.t
 const key=i=>i.id+"|"+(i.v||"");
 function add(id,v,q=1){const i=cart.find(x=>x.id===id&&(x.v||"")===(v||""));i?i.q=Math.min(99,i.q+q):cart.push({id,v:v||null,q});save();toast("تمت الإضافة إلى السلة")}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
-const totals=()=>{const sub=cart.reduce((s,i)=>s+byId(i.id).price*i.q,0);return{sub,ship:SHIPPING_FEE,total:sub+(SHIPPING_FEE||0)}};
+const shipNote=()=>Object.keys(SHIPPING_RATES).length?"يحدد حسب المحافظة":"يحدد عند تأكيد الطلب";
+const totals=g=>{const sub=cart.reduce((s,i)=>s+byId(i.id).price*i.q,0);const fee=g&&SHIPPING_RATES[g]!=null?SHIPPING_RATES[g]:SHIPPING_FEE;return{sub,ship:fee,total:sub+(fee||0)}};
 const waLink=t=>{let n=WHATSAPP_NUMBER.replace(/\D/g,"");if(!n)return null;if(n.startsWith("00"))n=n.slice(2);else if(n.startsWith("0"))n="20"+n.slice(1);return"https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")};
 
 function card(p){
@@ -245,7 +247,7 @@ const views={
   if(!cart.length)return `<div class="wrap" style="padding-block:40px"><div class="empty"><p style="margin-bottom:12px"><b>سلتك فارغة</b></p><a class="btn b1" href="#/products">ابدئي التسوق</a></div></div>`;
   const t=totals();
   return `<div class="wrap" style="padding-block:36px"><h1 class="t" style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">سلة التسوق</h1><div class="lay"><div>${cart.map(i=>{const p=byId(i.id);return `<div class="line"><div class="th">${imgTag(p)}</div><div class="inf"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${p.n}</b>${i.v?`<br><small>النوع: ${i.v}</small>`:""}<br><small>${money(p.price)}</small></div><button data-rm="${key(i)}" aria-label="حذف ${p.n}" style="color:#b00020">🗑</button></div><div style="display:flex;justify-content:space-between;align-items:center"><div class="qty"><button data-q="${key(i)}" data-d="-1" aria-label="تقليل">−</button><span>${i.q}</span><button data-q="${key(i)}" data-d="1" aria-label="زيادة">+</button></div><b>${money(p.price*i.q)}</b></div></div></div>`}).join("")}</div>
-  <div><div class="box sum"><h2 style="font-size:18px;margin-bottom:8px">ملخص الطلب</h2><div><span>المجموع الفرعي</span><span>${money(t.sub)}</span></div><div><span>الشحن</span><span>${t.ship==null?"يحدد عند تأكيد الطلب":money(t.ship)}</span></div><div class="tot"><span>الإجمالي</span><span>${money(t.total)}</span></div></div><a class="btn b2" style="width:100%;margin-top:12px;padding:13px" href="#/checkout">إتمام الطلب</a></div></div></div>`;
+  <div><div class="box sum"><h2 style="font-size:18px;margin-bottom:8px">ملخص الطلب</h2><div><span>المجموع الفرعي</span><span>${money(t.sub)}</span></div><div><span>الشحن</span><span>${t.ship==null?shipNote():money(t.ship)}</span></div><div class="tot"><span>الإجمالي</span><span>${money(t.total)}</span></div></div><a class="btn b2" style="width:100%;margin-top:12px;padding:13px" href="#/checkout">إتمام الطلب</a></div></div></div>`;
  },
  checkout(){
   if(!cart.length)return views.cart();
@@ -260,7 +262,7 @@ const views={
    <p class="note w">طريقة الدفع: <b>الدفع عند الاستلام</b></p>
    <p class="err w" id="wmsg" ${WHATSAPP_NUMBER?"hidden":""}>رقم واتساب غير مضبوط في الملف، لذلك لا يمكن إرسال الطلب حاليًا.</p>
    <button class="btn b2 w" style="padding:13px;font-size:16px" ${WHATSAPP_NUMBER?"":"disabled"}>تأكيد الطلب وإرساله عبر واتساب</button></form>
-  <div class="box sum"><h2 style="font-size:18px;margin-bottom:8px">ملخص الطلب</h2>${cart.map(i=>{const p=byId(i.id);return `<div><span>${p.n}${i.v?` (${i.v})`:""} × ${i.q}</span><span>${money(p.price*i.q)}</span></div>`}).join("")}<div class="tot"><span>الإجمالي</span><span>${money(t.total)}</span></div>${t.ship==null?`<p style="font-size:12px;opacity:.7">الشحن يحدد عند تأكيد الطلب.</p>`:""}</div></div></div>`;
+  <div class="box sum"><h2 style="font-size:18px;margin-bottom:8px">ملخص الطلب</h2>${cart.map(i=>{const p=byId(i.id);return `<div><span>${p.n}${i.v?` (${i.v})`:""} × ${i.q}</span><span>${money(p.price*i.q)}</span></div>`}).join("")}<div><span>الشحن</span><span id="shv">${shipNote()}</span></div><div class="tot"><span>الإجمالي</span><span id="tov">${money(t.total)}</span></div></div></div></div>`;
  },
  page(k){
   const T={about:"من نحن",privacy:"سياسة الخصوصية",returns:"سياسة الاستبدال والاسترجاع",contact:"اتصل بنا",track:"متابعة الطلب"};
@@ -268,7 +270,7 @@ const views={
   let body;
   if(k==="contact"){const l=waLink("مرحبًا، لدي استفسار");body=l?`<div class="box"><a class="btn wa" target="_blank" rel="noopener" href="${l}">💬 تواصلي عبر واتساب</a></div>`:`<div class="empty">بيانات التواصل ستظهر هنا بعد ضبط رقم واتساب في الملف.</div>`}
   else if(k==="track")body=`<div class="box">تتبع الطلبات يتم عبر واتساب: أرسلي رقم طلبك وسنوافيك بحالته.${waLink("")?`<p style="margin-top:12px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink("مرحبًا، أريد متابعة طلبي رقم: ")}">💬 متابعة عبر واتساب</a></p>`:""}</div>`;
-  else body=`<div class="box">${POLICIES[k]}</div>`;
+  else body=`<div class="box">${POLICIES[k].replace(/\n/g,"<br>")}</div>`;
   return `<div class="wrap static" style="padding-block:36px"><h1 style="font-size:30px;font-weight:800;color:var(--forest);margin-bottom:18px">${T[k]}</h1>${body}</div>`;
  },
  notfound(){return `<div class="wrap" style="padding-block:40px"><div class="empty">الصفحة غير موجودة. <a href="#/" style="text-decoration:underline">الرئيسية</a></div></div>`}
@@ -292,6 +294,7 @@ function route(){
   const fq=$("#fq");if(fq)fq.oninput=e=>{q.set("q",e.target.value);if(!e.target.value)q.delete("q");history.replaceState(null,"","#/products?"+q);const g=$("#app .grid,#app .empty");const cat=q.get("cat")||"",s=e.target.value.toLowerCase();const l=P.filter(p=>(!cat||p.cat===cat)&&(!s||(p.n+" "+(p.en||"")).toLowerCase().includes(s)));g.outerHTML=l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty">لا توجد منتجات مطابقة.</div>`};
   const fs=$("#fs");if(fs)fs.onchange=e=>{q.set("sort",e.target.value);if(!e.target.value)q.delete("sort");location.hash="#/products?"+q};
   const ck=$("#ck");if(ck)ck.onsubmit=submitOrder;
+  const gv=$("#gv");if(gv)gv.onchange=()=>{const t=totals(gv.value);$("#shv").textContent=t.ship==null?(gv.value?"يحدد عند تأكيد الطلب":shipNote()):money(t.ship);$("#tov").textContent=money(t.total)};
 }
 window.addEventListener("hashchange",route);
 
@@ -321,7 +324,7 @@ function submitOrder(e){
   if(v("ad").length<8)er.ad="اكتبي العنوان بالتفصيل";
   document.querySelectorAll("[data-e]").forEach(x=>x.textContent=er[x.dataset.e]||"");
   if(Object.keys(er).length)return;
-  const t=totals(),no="OBB-"+Date.now().toString().slice(-8);
+  const t=totals(v("gv")),no="OBB-"+Date.now().toString().slice(-8);
   const msg=[`طلب جديد رقم ${no}`,`الاسم: ${v("nm")}`,`الهاتف: ${v("ph")}`,"","المنتجات:",...cart.map(i=>{const p=byId(i.id);return `- ${p.n}${i.v?` (${i.v})`:""} × ${i.q} = ${money(p.price*i.q)}`}),"",`الشحن: ${t.ship==null?"يحدد عند التأكيد":money(t.ship)}`,`الإجمالي: ${money(t.total)}`,"",`العنوان: ${v("gv")}${v("ar")?" - "+v("ar"):""} - ${v("ad")}`,v("nt")?`ملاحظات: ${v("nt")}`:"","الدفع: عند الاستلام"].filter(x=>x!==null&&x!==undefined).join("\n");
   const url=waLink(msg);if(!url)return;
   window.open(url,"_blank","noopener");
