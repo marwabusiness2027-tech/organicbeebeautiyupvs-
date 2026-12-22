@@ -66,9 +66,10 @@ export default function Checkout() {
           <CheckCircle2 className="mx-auto mb-3 h-14 w-14 text-green-600" />
           <h1 className="mb-2 text-2xl font-extrabold">تم استلام طلبك بنجاح</h1>
           <p className="mb-1">رقم الطلب: <b dir="ltr">{done.order_number}</b></p>
-          <p className="mb-4 text-sm text-wine/70">الإجمالي {money(done.total)} — الدفع عند الاستلام. احتفظي برقم الطلب لمتابعته.</p>
+          <p className="mb-1 text-sm text-wine/70">الإجمالي {money(done.total)} — الدفع عند الاستلام. احتفظي برقم الطلب لمتابعته.</p>
+          <p className="mb-4 text-sm">وصلنا طلبك وسنتواصل معك قريبًا لتأكيده، ولا يلزمك أي خطوة أخرى.</p>
           <div className="grid gap-2">
-            {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white"><MessageCircle className="h-5 w-5" /> إرسال الطلب عبر واتساب</a>
+            {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white"><MessageCircle className="h-5 w-5" /> تواصلي معنا على واتساب (اختياري)</a>
               : <p className="rounded-xl bg-cream p-3 text-xs">سنتواصل معك على رقم هاتفك لتأكيد الطلب.</p>}
             <Link to="/track" className="btn-outline">متابعة الطلب</Link>
             <Link to="/" className="btn-primary">العودة للرئيسية</Link>
